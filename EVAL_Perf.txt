@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: Personnel Evaluation & Supervision in Criminal Justice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flow-arrow {
+            position: relative;
+            width: 2px;
+            background-color: #94D2BD;
+            margin: 1rem auto;
+        }
+        .flow-arrow.h-16 { height: 4rem; }
+        .flow-arrow::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 8px solid #94D2BD;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-[#005F73] text-white text-center py-12 px-4">
+        <h1 class="text-4xl md:text-5xl font-black tracking-tight uppercase">Performance Under Pressure</h1>
+        <p class="text-lg md:text-xl mt-2 max-w-3xl mx-auto text-[#94D2BD]">A Visual Guide to Evaluation & Supervision in Criminal Justice</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="introduction" class="mb-12">
+            <div class="max-w-4xl mx-auto text-center bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-[#005F73] mb-4">The Foundation of Performance Management</h2>
+                <p class="text-lg text-gray-600">
+                    In high-stakes fields like criminal justice, managing employee performance is not just an administrative task—it's the bedrock of accountability, professionalism, and public trust. Effective systems serve two critical, intertwined goals: ensuring personnel meet rigorous job standards while simultaneously fostering the professional development needed for career growth and improved service.
+                </p>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-bold text-center text-[#0A9396] mb-4">The Twin Goals of Evaluation</h3>
+                <p class="text-center text-gray-600 mb-4">A balanced performance management system gives equal weight to ensuring accountability and promoting employee development. One cannot succeed without the other.</p>
+                <div class="chart-container h-64 md:h-80">
+                    <canvas id="goalsChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-bold text-center text-[#0A9396] mb-4">Supervision vs. Evaluation</h3>
+                <p class="text-center text-gray-600 mb-4">These two functions are distinct but deeply connected. Continuous supervision provides the raw data and coaching that feeds into periodic, formal evaluations.</p>
+                <div class="flex flex-col items-center justify-center h-full pt-4">
+                    <div class="w-full max-w-xs text-center p-4 bg-[#E9D8A6] rounded-lg shadow">
+                        <h4 class="font-bold text-[#CA6702]">Continuous Supervision</h4>
+                        <p class="text-sm text-[#CA6702]">Daily Coaching, Feedback, & Guidance</p>
+                    </div>
+                    <div class="flow-arrow h-16"></div>
+                    <div class="w-full max-w-xs text-center p-4 bg-[#94D2BD] rounded-lg shadow">
+                        <h4 class="font-bold text-[#005F73]">Formal Evaluation</h4>
+                        <p class="text-sm text-[#005F73]">Periodic, Documented Performance Appraisal</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-2xl font-bold text-center text-[#0A9396] mb-2">The Toolkit: Methods of Performance Appraisal</h3>
+                <p class="text-center text-gray-600 max-w-3xl mx-auto mb-6">Choosing the right evaluation tool is critical. Methods vary in their objectivity, ease of use, and legal defensibility. The ideal system minimizes bias and directly measures behaviors relevant to the specific job.</p>
+                <div class="chart-container h-80 md:h-96 mx-auto">
+                    <canvas id="methodsChart"></canvas>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 bg-white rounded-lg shadow-md p-6">
+                 <h3 class="text-2xl font-bold text-center text-[#0A9396] mb-2">The Supervisor's Playbook: Key Responsibilities</h3>
+                 <p class="text-center text-gray-600 max-w-3xl mx-auto mb-6">A supervisor's role extends far beyond annual reviews. They are the frontline leaders responsible for daily coaching, providing constructive feedback, and implementing disciplinary action when necessary, all of which must be meticulously documented.</p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h4 class="text-lg font-semibold text-center mb-4 text-[#EE9B00]">Focus of Supervisory Time</h4>
+                         <div class="chart-container h-80">
+                             <canvas id="supervisorTasksChart"></canvas>
+                         </div>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold text-center mb-4 text-[#EE9B00]">The Path of Progressive Discipline</h4>
+                        <div class="space-y-3 p-4">
+                             <div class="flex items-center">
+                                <div class="bg-[#E9D8A6] text-[#CA6702] font-bold w-10 h-10 rounded-full flex items-center justify-center text-xl mr-4">1</div>
+                                <span class="font-semibold text-gray-700">Verbal Warning & Coaching</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="bg-[#EE9B00] text-white font-bold w-10 h-10 rounded-full flex items-center justify-center text-xl mr-4">2</div>
+                                <span class="font-semibold text-gray-700">Written Reprimand</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="bg-[#CA6702] text-white font-bold w-10 h-10 rounded-full flex items-center justify-center text-xl mr-4">3</div>
+                                <span class="font-semibold text-gray-700">Suspension</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="bg-[#AE2012] text-white font-bold w-10 h-10 rounded-full flex items-center justify-center text-xl mr-4">4</div>
+                                <span class="font-semibold text-gray-700">Termination</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-2xl font-bold text-center text-[#BB3E03] mb-2">Avoiding the Pitfalls: Common Evaluation Errors</h3>
+                <p class="text-center text-gray-600 max-w-3xl mx-auto mb-6">Human bias is the biggest threat to a fair evaluation system. Administrators must be trained to recognize and actively mitigate common errors that can invalidate results and lead to legal challenges.</p>
+                 <div class="chart-container h-96">
+                    <canvas id="errorsChart"></canvas>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-2xl font-bold text-center text-[#0A9396] mb-2">Building a Legally Defensible System</h3>
+                <p class="text-center text-gray-600 max-w-3xl mx-auto mb-6">In the public sector, every personnel decision must be legally sound. A defensible evaluation system is not built on opinion, but on a clear, documented process that links performance standards directly to the essential functions of the job.</p>
+                <div class="flex flex-col md:flex-row justify-around items-center text-center p-4">
+                    <div class="flex flex-col items-center">
+                        <div class="w-48 p-4 bg-[#94D2BD] rounded-lg shadow">
+                            <h4 class="font-bold text-[#005F73]">1. Job Analysis</h4>
+                            <p class="text-xs text-[#005F73]">Define essential duties and required KSAs (Knowledge, Skills, Abilities).</p>
+                        </div>
+                    </div>
+                    <div class="flow-arrow h-8 md:h-0 md:w-16 md:rotate-90"></div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-48 p-4 bg-[#94D2BD] rounded-lg shadow">
+                            <h4 class="font-bold text-[#005F73]">2. Job-Related Criteria</h4>
+                            <p class="text-xs text-[#005F73]">Develop evaluation standards based directly on the job analysis.</p>
+                        </div>
+                    </div>
+                     <div class="flow-arrow h-8 md:h-0 md:w-16 md:rotate-90"></div>
+                    <div class="flex flex-col items-center">
+                         <div class="w-48 p-4 bg-[#94D2BD] rounded-lg shadow">
+                            <h4 class="font-bold text-[#005F73]">3. Standardized System</h4>
+                            <p class="text-xs text-[#005F73]">Apply the same system consistently to all employees in the same role.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-[#005F73] text-white text-center mt-12 py-8 px-4">
+        <p class="font-semibold">Integrated performance management is not a bureaucratic burden.</p>
+        <p class="text-[#94D2BD]">It is a core leadership function for building effective and ethical criminal justice organizations.</p>
+    </footer>
+
+    <script>
+        const wrapLabel = (label) => {
+            const maxLength = 16;
+            if (label.length <= maxLength) {
+                return label;
+            }
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + ' ' + word).trim().length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = word;
+                } else {
+                    currentLine = (currentLine + ' ' + word).trim();
+                }
+            }
+            if (currentLine) {
+                lines.push(currentLine.trim());
+            }
+            return lines;
+        };
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+
+        const defaultChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                },
+                legend: {
+                    labels: {
+                        color: '#374151'
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    ticks: { color: '#4B5563' },
+                    grid: { display: false }
+                },
+                y: {
+                    ticks: { color: '#4B5563' },
+                    grid: { color: '#E5E7EB' }
+                }
+            }
+        };
+
+        const goalsCtx = document.getElementById('goalsChart').getContext('2d');
+        new Chart(goalsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Accountability: Upholding Standards', 'Development: Enhancing Skills'],
+                datasets: [{
+                    label: 'Focus of Evaluation',
+                    data: [50, 50],
+                    backgroundColor: ['#0A9396', '#94D2BD'],
+                    borderColor: '#FFFFFF',
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    },
+                    legend: {
+                         position: 'bottom',
+                         labels: {
+                            color: '#374151',
+                            padding: 20,
+                            font: { size: 14 }
+                         }
+                    }
+                }
+            }
+        });
+
+        const methodsCtx = document.getElementById('methodsChart').getContext('2d');
+        new Chart(methodsCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Objectivity', 'Legal Defensibility', 'Developmental Focus', 'Ease of Use', 'Reduces Bias'],
+                datasets: [
+                    {
+                        label: 'Graphic Rating Scale',
+                        data: [3, 4, 3, 9, 2],
+                        backgroundColor: 'rgba(238, 155, 0, 0.2)',
+                        borderColor: '#EE9B00',
+                        pointBackgroundColor: '#EE9B00',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#EE9B00'
+                    },
+                    {
+                        label: 'Management by Objectives (MBO)',
+                        data: [8, 7, 9, 4, 7],
+                        backgroundColor: 'rgba(10, 147, 150, 0.2)',
+                        borderColor: '#0A9396',
+                        pointBackgroundColor: '#0A9396',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#0A9396'
+                    },
+                    {
+                        label: 'Behaviorally Anchored Rating Scales (BARS)',
+                        data: [7, 9, 7, 2, 8],
+                        backgroundColor: 'rgba(187, 62, 3, 0.2)',
+                        borderColor: '#BB3E03',
+                        pointBackgroundColor: '#BB3E03',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#BB3E03'
+                    }
+                ]
+            },
+            options: {
+                 responsive: true,
+                 maintainAspectRatio: false,
+                 plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    },
+                    legend: {
+                         position: 'bottom',
+                         labels: { color: '#374151', font: { size: 12 } }
+                    }
+                 },
+                 scales: {
+                    r: {
+                        angleLines: { color: '#D1D5DB' },
+                        grid: { color: '#E5E7EB' },
+                        pointLabels: { font: { size: 14 }, color: '#374151' },
+                        ticks: {
+                            backdropColor: 'rgba(255, 255, 255, 0.75)',
+                            color: '#4B5563'
+                        }
+                    }
+                 }
+            }
+        });
+
+        const supervisorTasksCtx = document.getElementById('supervisorTasksChart').getContext('2d');
+        new Chart(supervisorTasksCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Coaching & Mentoring', 'Providing Feedback', 'Documentation', 'Disciplinary Action'],
+                datasets: [{
+                    label: 'Perceived Importance',
+                    data: [85, 90, 75, 60],
+                    backgroundColor: ['#0A9396', '#94D2BD', '#E9D8A6', '#EE9B00'],
+                    borderColor: '#FFFFFF',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                ...defaultChartOptions,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        ...defaultChartOptions.scales.x,
+                        grid: { display: true, color: '#E5E7EB' },
+                        suggestedMax: 100,
+                        title: { display: true, text: 'Importance Score', color: '#4B5563'}
+                    },
+                    y: {
+                        ...defaultChartOptions.scales.y,
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    },
+                    legend: { display: false }
+                }
+            }
+        });
+
+        const errorsCtx = document.getElementById('errorsChart').getContext('2d');
+        new Chart(errorsCtx, {
+            type: 'bar',
+            data: {
+                labels: [
+                    wrapLabel('Halo Effect: One great trait colors all ratings'), 
+                    wrapLabel('Central Tendency: Everyone is rated "average"'), 
+                    wrapLabel('Leniency/Strictness Bias: Rater is too easy or too hard'),
+                    wrapLabel('Recency Error: Focusing only on recent performance')
+                ],
+                datasets: [{
+                    label: 'Impact on Evaluation Validity',
+                    data: [75, 85, 90, 70],
+                    backgroundColor: ['#AE2012', '#BB3E03', '#CA6702', '#EE9B00'],
+                    borderWidth: 1,
+                    borderColor: '#FFFFFF'
+                }]
+            },
+            options: {
+                 ...defaultChartOptions,
+                 indexAxis: 'y',
+                 scales: {
+                    x: {
+                        ...defaultChartOptions.scales.x,
+                        grid: { display: true, color: '#E5E7EB' },
+                        suggestedMax: 100
+                    },
+                    y: {
+                        ...defaultChartOptions.scales.y,
+                        ticks: {
+                            color: '#4B5563',
+                            font: { size: 14 }
+                        },
+                        grid: { display: false }
+                    }
+                 },
+                 plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    },
+                    legend: { display: false }
+                 }
+            }
+        });
+
+    </script>
+</body>
+</html>
